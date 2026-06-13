@@ -182,3 +182,10 @@
     border-right-color: var(--border);
   }
 }
+
+.btn {
+  display: flex;
+  position: absolute;
+  top: 20px;
+  left: 450px;
+}

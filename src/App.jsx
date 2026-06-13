@@ -1,6 +1,9 @@
 import "./App.css";
 import { Component } from "react";
 import Modal from "./Components/Modal/Modal";
+import Form from "./Components/Form/Form";
+import Title from "./Components/Title/Title";
+import Button from "./Components/Button/Button";
 
 class App extends Component {
   state = {
@@ -17,15 +20,12 @@ class App extends Component {
     const { showModal } = this.state;
     return (
       <>
-      <button onClick={this.handleToggleModal} type="button">Відкрити</button>
+        <button onClick={this.handleToggleModal} type="button">Відкрити</button>
+        <Title />
         {showModal && (
           <Modal onClose={this.handleToggleModal}>
-            <h1>modal</h1>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Ipsa aut
-              tempore cum.
-            </p>
-            <button onClick={this.handleToggleModal} type="button">Закрити</button>
+            <Form />
+            <button className="btn" onClick={this.handleToggleModal} type="button">Закрити</button>
           </Modal>
         )}
       </>
