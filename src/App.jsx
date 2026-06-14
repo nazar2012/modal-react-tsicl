@@ -1,13 +1,13 @@
 import "./App.css";
-import { Component } from "react";
+import { Component, use } from "react";
 import Modal from "./Components/Modal/Modal";
 import Form from "./Components/Form/Form";
 import Title from "./Components/Title/Title";
-import Button from "./Components/Button/Button";
 
 class App extends Component {
   state = {
     showModal: false,
+    userName: "Незнайомець"
   };
 
   handleToggleModal = () => {
@@ -16,15 +16,21 @@ class App extends Component {
     }))
   }
 
+  handleInputName = (name) => {
+    this.setState({
+      userName: name
+    })
+  }
+
   render() {
-    const { showModal } = this.state;
+    const { showModal, userName } = this.state;    
     return (
       <>
         <button onClick={this.handleToggleModal} type="button">Відкрити</button>
-        <Title />
+        <Title userName={userName}/>
         {showModal && (
           <Modal onClose={this.handleToggleModal}>
-            <Form />
+            <Form onInput={this.handleInputName} onClose={this.handleToggleModal} />
             <button className="btn" onClick={this.handleToggleModal} type="button">Закрити</button>
           </Modal>
         )}

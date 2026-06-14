@@ -5,7 +5,7 @@ class Title extends Component {
     render() {
         return (
             <>
-            <p>Привіт, <span>Незнайомець</span></p>
+            <p>Привіт, <span>{this.props.userName}</span></p>
             </>
         )
     }
